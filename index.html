@@ -18,6 +18,13 @@
       border: none; background: #fff; font-size: 22px;
       box-shadow: 0 2px 6px rgba(0,0,0,.3);
     }
+
+    .user-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #1f6feb;
+      box-shadow: 0 0 0 6px rgba(31, 111, 235, 0.25),
+                  0 0 14px 8px rgba(31, 111, 235, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -34,13 +41,20 @@
 
     let marker = null;
 
+    const userIcon = L.divIcon({
+      className: '',
+      html: '<div class="user-dot"></div>',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+
     document.getElementById('locate').onclick = () => {
       map.locate({ setView: true, maxZoom: 16, enableHighAccuracy: true });
     };
 
     map.on('locationfound', e => {
       if (marker) map.removeLayer(marker);
-      marker = L.circleMarker(e.latlng, { radius: 8 }).addTo(map);
+      marker = L.marker(e.latlng, { icon: userIcon }).addTo(map);
     });
 
     map.on('locationerror', () => alert("Impossible de te localiser."));
